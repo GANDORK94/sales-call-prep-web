@@ -55,7 +55,7 @@ ANTHROPIC_API_KEY=your_key_here
 python app.py
 ```
 
-Open [http://localhost:5000](http://localhost:5000) in your browser.
+Open your browser and go to `http://localhost:5000`
 
 ---
 
