@@ -21,41 +21,140 @@ The briefing renders as formatted HTML in the browser. No markdown symbols, no c
 
 ## How to run locally
 
-**1. Clone the repo**
+### Mac — step-by-step setup
+
+Estimated time: **10–15 minutes**. No prior coding experience needed.
+
+---
+
+#### Prerequisites
+
+Before starting, you need two free tools installed on your Mac.
+
+**Python 3.9+**
+
+Open **Terminal** (press `Cmd + Space`, type *Terminal*, hit Enter) and check if Python is already installed:
+
+```bash
+python3 --version
+```
+
+If you see a version number like `3.11.x`, you're good. If not, download the installer from [python.org/downloads](https://www.python.org/downloads/) and run it.
+
+**Git**
+
+Check if Git is installed:
+
+```bash
+git --version
+```
+
+If not, run the following command — a dialog will appear asking you to install the Xcode Command Line Tools. Click **Install** and wait a few minutes.
+
+```bash
+xcode-select --install
+```
+
+**Anthropic API key**
+
+1. Go to [console.anthropic.com](https://console.anthropic.com) and create a free account (or log in).
+2. Click **API Keys** in the left sidebar → **Create Key**.
+3. Copy the key (starts with `sk-ant-...`). You won't be able to see it again.
+
+> Keep your API key private — treat it like a password.
+
+---
+
+#### Setup steps
+
+**1. Open Terminal and navigate to your Desktop**
+
+```bash
+cd ~/Desktop
+```
+
+**2. Download the project**
 
 ```bash
 git clone https://github.com/GANDORK94/sales-call-prep-web.git
 cd sales-call-prep-web
 ```
 
-**2. Create and activate a virtual environment**
+A folder called `sales-call-prep-web` will appear on your Desktop.
+
+**3. Create a virtual environment**
+
+This keeps the app's dependencies isolated from the rest of your machine.
 
 ```bash
 python3 -m venv venv
+```
+
+**4. Activate the virtual environment**
+
+```bash
 source venv/bin/activate
 ```
 
-**3. Install dependencies**
+You'll see `(venv)` appear at the start of your terminal prompt — that means it's active.
+
+**5. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Add your Anthropic API key**
+Text will scroll past as packages install. Wait for it to finish (usually under a minute).
 
-Create a `.env` file in the project root:
+**6. Add your API key**
 
+Run the command below, replacing `YOUR_KEY_HERE` with your actual key from the prerequisites step:
+
+```bash
+echo "ANTHROPIC_API_KEY=YOUR_KEY_HERE" > .env
 ```
-ANTHROPIC_API_KEY=your_key_here
-```
 
-**5. Start the server**
+For example: `echo "ANTHROPIC_API_KEY=sk-ant-abc123" > .env`
+
+**7. Start the app**
 
 ```bash
 python app.py
 ```
 
-Open your browser and go to `http://localhost:5000`
+You'll see output like:
+
+```
+ * Running on http://127.0.0.1:5000
+ * Press CTRL+C to quit
+```
+
+Open your browser and go to `http://localhost:5000`. The app is ready to use.
+
+---
+
+#### Starting the app again later
+
+Each time you want to run the app, open Terminal and run:
+
+```bash
+cd ~/Desktop/sales-call-prep-web
+source venv/bin/activate
+python app.py
+```
+
+To stop it, press `Ctrl + C` in the terminal.
+
+---
+
+#### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `python3: command not found` | Python isn't installed — go back to the Prerequisites section |
+| `Module not found` error | Virtual environment not active — make sure you see `(venv)` in your prompt, then re-run `pip install -r requirements.txt` |
+| API error when generating a briefing | Check your `.env` file has the correct key with no spaces around `=` |
+| `Port 5000 already in use` | Run `flask run --port 5001` instead and visit `localhost:5001` |
 
 ---
 
