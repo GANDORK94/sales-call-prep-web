@@ -67,24 +67,28 @@ xcode-select --install
 
 #### Setup steps
 
-**1. Open Terminal and navigate to your Desktop**
+**1. Open Terminal and download the project**
+
+Open **Terminal** (press `Cmd + Space`, type *Terminal*, hit Enter), then run:
 
 ```bash
 cd ~/Desktop
-```
-
-**2. Download the project**
-
-```bash
 git clone https://github.com/GANDORK94/sales-call-prep-web.git
-cd sales-call-prep-web
 ```
 
 A folder called `sales-call-prep-web` will appear on your Desktop.
 
-**3. Create a virtual environment**
+**2. Navigate into the project folder**
 
-This keeps the app's dependencies isolated from the rest of your machine.
+> ⚠️ This step is important. Every command from here onwards must be run from inside this folder.
+
+```bash
+cd ~/Desktop/sales-call-prep-web
+```
+
+Your terminal prompt should now end with `sales-call-prep-web`. If it still shows `Desktop`, run the command above again.
+
+**3. Create a virtual environment**
 
 ```bash
 python3 -m venv venv
@@ -125,17 +129,17 @@ python app.py
 You'll see output like:
 
 ```
- * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5001
  * Press CTRL+C to quit
 ```
 
-Open your browser and go to `http://localhost:5000`. The app is ready to use.
+Open your browser and go to `http://localhost:5001`. The app is ready to use.
 
 ---
 
 #### Starting the app again later
 
-Each time you want to run the app, open Terminal and run:
+Each time you want to run the app, open Terminal and run these three commands in order:
 
 ```bash
 cd ~/Desktop/sales-call-prep-web
@@ -143,7 +147,7 @@ source venv/bin/activate
 python app.py
 ```
 
-To stop it, press `Ctrl + C` in the terminal.
+Then open `http://localhost:5001` in your browser. To stop the app, press `Ctrl + C` in the terminal.
 
 ---
 
@@ -154,7 +158,7 @@ To stop it, press `Ctrl + C` in the terminal.
 | `python3: command not found` | Python isn't installed — go back to the Prerequisites section |
 | `Module not found` error | Virtual environment not active — make sure you see `(venv)` in your prompt, then re-run `pip install -r requirements.txt` |
 | API error when generating a briefing | Check your `.env` file has the correct key with no spaces around `=` |
-| `Port 5000 already in use` | Run `flask run --port 5001` instead and visit `localhost:5001` |
+| `Port 5000 already in use` | On macOS this is usually AirPlay Receiver. Go to **System Settings → General → AirDrop & Handoff** and turn off **AirPlay Receiver**. The app has been updated to run on port 5001 by default — open `http://localhost:5001`. |
 
 ---
 
